@@ -49,8 +49,8 @@ def test_parse_robot_description_excludes_mimic_and_orders_chain():
     assert spec.joint3_origin == pytest.approx((0.024, 0.0, 0.128))
     assert spec.end_effector_origin == pytest.approx((0.126, 0.0, 0.0))
     assert spec.arm_limits[0][0] == pytest.approx(-math.pi, abs=1e-4)
-    sub_urdf = SAMPLE_URDF.replace('lower="-0.010" upper="0.019"', 'lower="-0.042" upper="-0.030"')
-    assert parse_robot_description(sub_urdf).gripper_limits == pytest.approx((-0.042, -0.030))
+    sub_urdf = SAMPLE_URDF.replace('lower="-0.010" upper="0.019"', 'lower="-0.006" upper="0.006"')
+    assert parse_robot_description(sub_urdf).gripper_limits == pytest.approx((-0.006, 0.006))
 
 
 @pytest.mark.parametrize("bad_urdf", ["", "<robot/>", "<robot><joint name='j1' type='revolute'><parent link='a'/><child link='b'/></joint></robot>"])

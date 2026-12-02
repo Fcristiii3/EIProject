@@ -58,7 +58,7 @@ def generate_launch_description():
         DeclareLaunchArgument("controller_discovery_timeout_sec", default_value="15.0", description="Timeout for URDF and controller discovery."),
         DeclareLaunchArgument("start_rviz", default_value="false", description="Start RViz2 when supported by bringup mode."),
         DeclareLaunchArgument("camera_action_mode", default_value="random", description="Camera action selection: random, tap, or grab."),
-        DeclareLaunchArgument("gripper_closed_position", default_value="-0.027", description="Gripper closed position target."),
-        DeclareLaunchArgument("gripper_open_position", default_value="-0.045", description="Gripper open position target."),
+        DeclareLaunchArgument("gripper_closed_position", default_value="-0.008", description="Gripper closed position target."),
+        DeclareLaunchArgument("gripper_open_position", default_value="0.008", description="Gripper open position target."),
         OpaqueFunction(function=_launch_setup),
     ])

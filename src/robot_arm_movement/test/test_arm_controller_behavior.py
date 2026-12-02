@@ -64,17 +64,17 @@ def test_interactive_grab_resolution_returns_grab_pose(monkeypatch):
 
 def test_gripper_limits_clamp_strictly_to_working_range():
     assert GRIPPER_MIN_RAD <= GRIPPER_MAX_RAD
-    assert clamp(-0.036, -0.027, -0.045) == pytest.approx(-0.036)
-    assert clamp(-0.1, -0.027, -0.045) == pytest.approx(-0.045)
-    assert clamp(0.0, -0.027, -0.045) == pytest.approx(-0.027)
-    assert clamp_gripper(0.0) == pytest.approx(GRIPPER_MAX_RAD)
+    assert clamp(0.0, GRIPPER_MAX_RAD, GRIPPER_MIN_RAD) == pytest.approx(0.0)
+    assert clamp(-0.1, GRIPPER_MAX_RAD, GRIPPER_MIN_RAD) == pytest.approx(GRIPPER_MIN_RAD)
+    assert clamp(0.1, GRIPPER_MAX_RAD, GRIPPER_MIN_RAD) == pytest.approx(GRIPPER_MAX_RAD)
+    assert clamp_gripper(0.0) == pytest.approx(0.0)
     assert clamp_gripper(GRIPPER_MIN_RAD - 0.5) == pytest.approx(GRIPPER_MIN_RAD)
     assert clamp_gripper(GRIPPER_MAX_RAD + 0.5) == pytest.approx(GRIPPER_MAX_RAD)
     mid = 0.5 * (GRIPPER_MIN_RAD + GRIPPER_MAX_RAD)
     assert clamp_gripper(mid) == pytest.approx(mid)
     assert clamp_gripper(OPEN_GRIPPER) == pytest.approx(OPEN_GRIPPER)
     assert clamp_gripper(CLOSED_GRIPPER) == pytest.approx(CLOSED_GRIPPER)
-    clamped = clamp_pose([10.0, -5.0, 5.0, -5.0, 0.0])
+    clamped = clamp_pose([10.0, -5.0, 5.0, -5.0, GRIPPER_MAX_RAD + 0.5])
     assert clamped[0] == pytest.approx(math.pi)
     assert clamped[1] == pytest.approx(-1.5)
     assert clamped[2] == pytest.approx(1.4)

@@ -150,7 +150,7 @@ def build_tap_sequence(cmd: str, arm_pose: Sequence[float], home_pose: Sequence[
 
 
 def build_grab_sequence(cmd: str, arm_pose: Sequence[float], grab_hold_pose: Sequence[float] = GRAB_HOLD_POSE, spec: RobotKinematicsSpec = DEFAULT_SPEC, auto_sequence_enabled: bool = True, open_gripper: float = OPEN_GRIPPER, closed_gripper: float = CLOSED_GRIPPER) -> List[MotionStep]:
-    """Build approach -> close -> vertical lift -> side hold sequence clearing the cup from FOV."""
+    """Build approach -> close -> vertical lift -> hold sequence clearing the cup from FOV."""
     open_pos, closed_pos = clamp_gripper(open_gripper, spec), clamp_gripper(closed_gripper, spec)
     arm = clamp_arm_joints(arm_pose, spec)
     if not auto_sequence_enabled: return [MotionStep(cmd, arm + [closed_pos], 1.0)]
